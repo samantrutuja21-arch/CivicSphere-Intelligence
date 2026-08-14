@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>CivicSphere AI Assistant</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', path='css/chatbot.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="app-container">
+
+
+    <!-- =====================================================
+         LEFT SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🏛️
+            </div>
+
+            <div class="brand-text">
+
+                <h1>
+                    CivicSphere
+                    <span>AI</span>
+                </h1>
+
+                <p>
+                    Smart City Assistant
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="sidebar-divider"></div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="/dashboard" class="nav-item">
+
+                <span class="nav-icon">📊</span>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="/complaints" class="nav-item">
+
+                <span class="nav-icon">📋</span>
+
+                <span>My Complaints</span>
+
+            </a>
+
+
+            <a href="/schemes" class="nav-item">
+
+                <span class="nav-icon">🏛️</span>
+
+                <span>Government Schemes</span>
+
+            </a>
+
+
+            <a href="#" class="nav-item">
+
+                <span class="nav-icon">🏗️</span>
+
+                <span>Municipal Services</span>
+
+            </a>
+
+
+            <a
+                href="/chatbot"
+                class="nav-item active"
+            >
+
+                <span class="nav-icon">🤖</span>
+
+                <span>AI Assistant</span>
+
+            </a>
+
+
+            <a href="/documents" class="nav-item">
+
+                <span class="nav-icon">📄</span>
+
+                <span>Documents</span>
+
+            </a>
+
+
+            <a href="/profile" class="nav-item">
+
+                <span class="nav-icon">👤</span>
+
+                <span>Profile</span>
+
+            </a>
+
+
+            <a href="#" class="nav-item">
+
+                <span class="nav-icon">⚙️</span>
+
+                <span>Settings</span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="/login" class="logout-btn">
+
+                <span>⇥</span>
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================================
+             TOP HEADER
+        ================================================== -->
+
+        <header class="top-header">
+
+            <div class="header-title">
+
+                <h2>
+                    AI Civic Assistant
+                </h2>
+
+                <p>
+                    Your smart assistant for all civic queries
+                </p>
+
+            </div>
+
+
+            <div class="user-card">
+
+                <div class="user-avatar">
+                    👤
+                </div>
+
+                <div class="user-info">
+
+                    <strong>
+                        {{ user_name if user_name else "Citizen" }}
+                    </strong>
+
+                    <span>
+                        Citizen
+                    </span>
+
+                </div>
+
+                <div class="user-arrow">
+                   ⌄
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             CONTENT GRID
+        ================================================== -->
+
+        <div class="content-grid">
+
+
+            <!-- =============================================
+                 CHAT AREA
+            ============================================== -->
+
+            <section class="chat-panel">
+
+
+                <!-- CHAT INTRO -->
+
+                <div class="chat-intro">
+
+
+                    <div class="robot-section">
+
+                        <div class="robot-glow"></div>
+
+                        <div class="robot">
+
+                            <div class="robot-antenna">
+
+                                <span></span>
+
+                            </div>
+
+
+                            <div class="robot-head">
+
+                                <div class="robot-ear left"></div>
+
+                                <div class="robot-face">
+
+                                    <div class="robot-eye"></div>
+
+                                    <div class="robot-eye"></div>
+
+                                    <div class="robot-mouth">
+                                        ☺
+                                    </div>
+
+                                </div>
+
+                                <div class="robot-ear right"></div>
+
+                            </div>
+
+
+                            <div class="robot-body">
+
+                                <div class="robot-logo">
+                                    🏛️
+                                </div>
+
+                            </div>
+
+
+                            <div class="robot-hand left-hand">
+                                ✋
+                            </div>
+
+                            <div class="robot-hand right-hand">
+                                ✋
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="intro-content">
+
+                        <h2>
+                            Hello! 👋
+                        </h2>
+
+                        <h3>
+                            I'm
+                            <span>
+                                CivicSphere AI Assistant
+                            </span>
+                        </h3>
+
+                        <p>
+                            How can I help you today?
+                        </p>
+
+
+                        <!-- QUICK ACTIONS -->
+
+                        <div class="quick-actions">
+
+
+                            <button
+                                class="quick-action"
+                                data-chat-message="I want to register a complaint."
+                            >
+
+                                <div class="quick-icon">
+                                    📝
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Register a Complaint
+                                    </strong>
+
+                                    <span>
+                                        Report an issue in your area
+                                    </span>
+
+                                </div>
+
+                            </button>
+
+
+
+                            <button
+                                class="quick-action"
+                                data-chat-message="I want to track my complaint."
+                            >
+
+                                <div class="quick-icon">
+                                    🔍
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Track Complaint
+                                    </strong>
+
+                                    <span>
+                                        Check your complaint status
+                                    </span>
+
+                                </div>
+
+                            </button>
+
+
+
+                            <button
+                                class="quick-action"
+                                data-chat-message="Tell me about available government schemes."
+                            >
+
+                                <div class="quick-icon">
+                                    🏛️
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Government Schemes
+                                    </strong>
+
+                                    <span>
+                                        Explore available schemes
+                                    </span>
+
+                                </div>
+
+                            </button>
+
+
+
+                            <button
+                                class="quick-action"
+                                data-chat-message="Tell me about municipal services."
+                            >
+
+                                <div class="quick-icon">
+                                    🏙️
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Municipal Services
+                                    </strong>
+
+                                    <span>
+                                        Know about city services
+                                    </span>
+
+                                </div>
+
+                            </button>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =========================================
+                     CHAT MESSAGES
+                ========================================== -->
+
+                <div
+                    id="chatMessages"
+                    class="chat-messages"
+                >
+
+                    <!-- Initial AI message -->
+
+                    <div class="chat-message bot-message">
+
+                        <div class="bot-avatar">
+                            🤖
+                        </div>
+
+                        <div class="message-bubble">
+
+                            <p>
+                                Hello! 👋 I'm CivicSphere AI Assistant.
+                            </p>
+
+                            <p>
+                                I can help you with complaints,
+                                government schemes, municipal services,
+                                complaint tracking and general civic
+                                guidance.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Example user message -->
+
+                    <div class="chat-message user-message">
+
+                        <div class="message-bubble">
+
+                            My street light is not working at night.
+
+                            <span class="message-time">
+                                Now
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Example AI response -->
+
+                    <div class="chat-message bot-message">
+
+                        <div class="bot-avatar">
+                            🤖
+                        </div>
+
+                        <div class="message-bubble">
+
+                            <p>
+                                I understand. This issue falls under
+                                <strong>
+                                    Electrical / Street Lighting
+                                </strong>.
+                            </p>
+
+                            <p>
+                                You can register a complaint and the
+                                concerned municipal team can take the
+                                necessary action.
+                            </p>
+
+                            <span class="message-time">
+                                Now
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =========================================
+                     SUGGESTION BUTTONS
+                ========================================== -->
+
+                <div class="quick-actions">
+
+    <button
+        type="button"
+        id="registerNowButton"
+        class="quick-option"
+        data-message="I want to register a complaint."
+    >
+        ✓ Register Now
+    </button>
+
+
+    <button
+        type="button"
+        id="noThanksButton"
+        class="quick-option"
+    >
+        × No, Thanks
+    </button>
+
+
+    <button
+        type="button"
+        id="trackComplaintButton"
+        class="quick-option"
+        data-message="I want to track my existing complaint."
+    >
+        🔍 Track Existing Complaint
+    </button>
+
+</div>
+
+
+
+                <!-- =========================================
+                     CHAT INPUT
+                ========================================== -->
+
+                <div class="chat-input-container">
+
+                    <button
+                        class="attachment-btn"
+                        type="button"
+                        title="Attachment"
+                    >
+                        📎
+                    </button>
+
+
+                    <input
+                        type="text"
+                        id="chatInput"
+                        placeholder="Type your message here..."
+                        autocomplete="off"
+                    >
+
+
+                    <button
+                        id="sendButton"
+                        class="send-button"
+                        type="button"
+                    >
+
+                        ➤
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =============================================
+                 RIGHT SIDEBAR
+            ============================================== -->
+
+            <aside class="right-panel">
+
+
+                <!-- AI INFO -->
+
+                <div class="info-card">
+
+                    <div class="card-heading">
+
+                        <span>
+                            ✨
+                        </span>
+
+                        <h3>
+                            AI Assistant Info
+                        </h3>
+
+                    </div>
+
+
+                    <p>
+                        I can help you with
+                    </p>
+
+
+                    <ul>
+
+                        <li>
+                            📝 Registering complaints
+                        </li>
+
+                        <li>
+                            🔍 Tracking complaint status
+                        </li>
+
+                        <li>
+                            🏛️ Information about schemes
+                        </li>
+
+                        <li>
+                            🏙️ Municipal services details
+                        </li>
+
+                        <li>
+                            📄 Documents and forms
+                        </li>
+
+                        <li>
+                            💡 General civic guidance
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+
+                <!-- SMART TIPS -->
+
+                <div class="info-card tips-card">
+
+                    <div class="card-heading">
+
+                        <span>
+                            💡
+                        </span>
+
+                        <h3>
+                            Smart Tips
+                        </h3>
+
+                    </div>
+
+
+                    <ul class="tips-list">
+
+                        <li>
+                            Be specific about the issue
+                        </li>
+
+                        <li>
+                            Include location details
+                        </li>
+
+                        <li>
+                            Attach photos if available
+                        </li>
+
+                        <li>
+                            Provide accurate information
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+
+                <!-- PROMOTIONAL CARD -->
+
+                <div class="promo-card">
+
+                    <div class="promo-content">
+
+                        <h2>
+                            CivicSphere
+                            <span>AI</span>
+                        </h2>
+
+                        <p>
+                            Always here to make your city better!
+                        </p>
+
+                    </div>
+
+
+                    <div class="promo-robot">
+
+                        🤖
+
+                    </div>
+
+                </div>
+
+
+            </aside>
+
+        </div>
+
+
+        <!-- =================================================
+             FOOTER
+        ================================================== -->
+
+        <footer class="bottom-footer">
+
+
+            <div class="footer-item">
+
+                <span class="footer-icon">
+                    🛡️
+                </span>
+
+                <div>
+
+                    <strong>
+                        Your Privacy is Important
+                    </strong>
+
+                    <span>
+                        All your conversations are secure and confidential
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="footer-item">
+
+                <span class="footer-icon">
+                    🧠
+                </span>
+
+                <div>
+
+                    <strong>
+                        Powered by Artificial Intelligence
+                    </strong>
+
+                    <span>
+                        Making cities smarter, together
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="footer-item">
+
+                <span class="footer-icon">
+                    🎧
+                </span>
+
+                <div>
+
+                    <strong>
+                        Need Human Support?
+                    </strong>
+
+                    <span>
+                        Contact your municipal support team
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     CHATBOT JAVASCRIPT
+====================================================== -->
+
+<script
+    src="{{ url_for('static', path='js/chatbot.js') }}"
+></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,67 @@
+/* =========================================
+   COMPLAINT STATUS OVERVIEW - COMPACT
+========================================= */
+
+.content-grid .panel {
+    padding: 24px 26px;
+    height: auto;
+    min-height: 0;
+}
+
+
+/* Header */
+
+.content-grid .panel .panel-header {
+    margin-bottom: 18px;
+}
+
+.content-grid .panel .panel-header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.content-grid .panel .panel-header span {
+    font-size: 14px;
+}
+
+
+/* Status rows */
+
+.content-grid .panel .activity-row {
+    margin-bottom: 14px;
+}
+
+.content-grid .panel .activity-row:last-child {
+    margin-bottom: 0;
+}
+
+
+/* Labels */
+
+.content-grid .panel .activity-label {
+    margin-bottom: 6px;
+}
+
+.content-grid .panel .activity-label span,
+.content-grid .panel .activity-label strong {
+    font-size: 14px;
+}
+
+
+/* Progress bars */
+
+.content-grid .panel .progress-track {
+    height: 8px;
+}
+
+.content-grid .panel .progress-bar {
+    height: 8px;
+}
+
+
+/* Bottom information */
+
+.content-grid .panel > p {
+    margin-top: 16px;
+    margin-bottom: 0;
+}

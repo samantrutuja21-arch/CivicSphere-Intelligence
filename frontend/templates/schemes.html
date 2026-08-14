@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Government Schemes | CivicSphere AI</title>
+
+    <link rel="stylesheet" href="/static/css/schemes.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🏛️
+            </div>
+
+            <div>
+                <h2>CivicSphere <span>AI</span></h2>
+                <small>ADMIN PORTAL</small>
+            </div>
+
+        </div>
+
+
+        <div class="menu-title">
+            MAIN MENU
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <a href="/admin" class="menu-item">
+                <span>📊</span>
+                Dashboard
+            </a>
+
+            <a href="/complaints" class="menu-item">
+                <span>📋</span>
+                Complaints
+            </a>
+
+            <a href="#" class="menu-item">
+                <span>👥</span>
+                Citizens
+            </a>
+
+            <a href="#" class="menu-item">
+                <span>🏢</span>
+                Departments
+            </a>
+
+            <a href="/admin/schemes" class="menu-item active">
+                <span>🏛️</span>
+                Government Schemes
+            </a>
+
+            <a href="/municipal-services" class="menu-item">
+    <span>🛠️</span>
+    Municipal Services
+</a>
+
+            <a href="#" class="menu-item">
+                <span>📄</span>
+                Documents
+            </a>
+
+            <a href="#" class="menu-item">
+                <span>📈</span>
+                Reports
+            </a>
+
+            <a href="#" class="menu-item">
+                <span>⚙️</span>
+                Settings
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <button
+                onclick="logout()"
+                class="logout-btn"
+            >
+                🚪 Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div>
+
+                <p class="eyebrow">
+                    CIVICSPHERE AI · ADMINISTRATION
+                </p>
+
+                <h1>
+                    Government Schemes
+                </h1>
+
+                <p class="subtitle">
+                    Manage government welfare schemes and citizen information.
+                </p>
+
+            </div>
+
+
+            <div class="admin-profile">
+
+                <div class="profile-icon">
+                    👤
+                </div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <span>System Admin</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= STAT CARDS ================= -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div>
+
+                    <p>Total Schemes</p>
+
+                    <h2 id="totalSchemes">
+                        0
+                    </h2>
+
+                    <span>
+                        Available government schemes
+                    </span>
+
+                </div>
+
+                <div class="stat-icon green">
+                    🏛️
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div>
+
+                    <p>Categories</p>
+
+                    <h2 id="totalCategories">
+                        0
+                    </h2>
+
+                    <span>
+                        Scheme categories
+                    </span>
+
+                </div>
+
+                <div class="stat-icon blue">
+                    📂
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div>
+
+                    <p>Last Updated</p>
+
+                    <h2 id="lastUpdated">
+                        Today
+                    </h2>
+
+                    <span>
+                        Scheme database
+                    </span>
+
+                </div>
+
+                <div class="stat-icon purple">
+                    🕐
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SCHEME MANAGEMENT ================= -->
+
+        <section class="schemes-panel">
+
+
+            <div class="panel-header">
+
+                <div>
+
+                    <p class="eyebrow dark">
+                        SCHEME MANAGEMENT
+                    </p>
+
+                    <h2>
+                        Government Scheme Directory
+                    </h2>
+
+                    <p>
+                        Add, edit, view or remove government schemes.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="add-btn"
+                    onclick="openAddModal()"
+                >
+                    <span>＋</span>
+                    Add New Scheme
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH / FILTER -->
+
+            <div class="filters">
+
+                <div class="search-box">
+
+                    <span>
+                        🔎
+                    </span>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search scheme name, category..."
+                    >
+
+                </div>
+
+
+                <select id="categoryFilter">
+
+                    <option value="all">
+                        All Categories
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- SCHEMES -->
+
+            <div
+                id="schemesGrid"
+                class="schemes-grid"
+            >
+
+                <div class="loading-state">
+
+                    <div class="loader"></div>
+
+                    <p>
+                        Loading government schemes...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            © 2026 CivicSphere AI · Smart City Citizen Assistance Platform
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- =========================================================
+     VIEW SCHEME MODAL
+========================================================= -->
+
+<div
+    id="viewModal"
+    class="modal"
+>
+
+    <div class="modal-content large-modal">
+
+        <div class="modal-header">
+
+            <div>
+
+                <p class="modal-label">
+                    GOVERNMENT SCHEME
+                </p>
+
+                <h2 id="viewSchemeName">
+                    Scheme Details
+                </h2>
+
+            </div>
+
+            <button
+                class="close-btn"
+                onclick="closeViewModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div id="viewSchemeBody"></div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     ADD / EDIT SCHEME MODAL
+========================================================= -->
+
+<div
+    id="formModal"
+    class="modal"
+>
+
+    <div class="modal-content form-modal">
+
+        <div class="modal-header">
+
+            <div>
+
+                <p class="modal-label">
+                    SCHEME MANAGEMENT
+                </p>
+
+                <h2 id="formTitle">
+                    Add Government Scheme
+                </h2>
+
+            </div>
+
+            <button
+                class="close-btn"
+                onclick="closeFormModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="schemeForm">
+
+            <input
+                type="hidden"
+                id="schemeId"
+            >
+
+
+            <div class="form-grid">
+
+                <div class="form-group full">
+
+                    <label>
+                        Scheme Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="schemeName"
+                        required
+                        placeholder="Enter scheme name"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Category
+                    </label>
+
+                    <input
+                        type="text"
+                        id="schemeCategory"
+                        placeholder="e.g. Healthcare"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Official Link
+                    </label>
+
+                    <input
+                        type="url"
+                        id="schemeLink"
+                        placeholder="https://example.gov.in"
+                    >
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>
+                        Description
+                    </label>
+
+                    <textarea
+                        id="schemeDescription"
+                        rows="4"
+                        placeholder="Describe the government scheme..."
+                    ></textarea>
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>
+                        Eligibility
+                    </label>
+
+                    <textarea
+                        id="schemeEligibility"
+                        rows="3"
+                        placeholder="Who is eligible?"
+                    ></textarea>
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>
+                        Benefits
+                    </label>
+
+                    <textarea
+                        id="schemeBenefits"
+                        rows="3"
+                        placeholder="What benefits does the scheme provide?"
+                    ></textarea>
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>
+                        Required Documents
+                    </label>
+
+                    <textarea
+                        id="schemeDocuments"
+                        rows="3"
+                        placeholder="List required documents..."
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    onclick="closeFormModal()"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                >
+                    Save Scheme
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="/static/js/schemes.js"></script>
+
+</body>
+</html>

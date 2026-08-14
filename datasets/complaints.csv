@@ -1,0 +1,140 @@
+complaint_text,category,priority
+No water supply in our area since morning,Water Supply,Medium
+Water pipeline is leaking near my house,Water Supply,Medium
+Major water leakage is flooding the street,Water Supply,High
+Dirty water is coming from the tap,Water Supply,High
+Drinking water is contaminated,Water Supply,High
+Water pressure is very low in our locality,Water Supply,Low
+There is a shortage of drinking water,Water Supply,High
+Broken water pipe is wasting water,Water Supply,Medium
+Water tank is not being filled regularly,Water Supply,Medium
+Water supply has stopped for two days,Water Supply,High
+Leaking pipeline near the school,Water Supply,Medium
+No drinking water available near the bus stand,Water Supply,High
+Municipal water connection has low pressure,Water Supply,Low
+Water tank is overflowing and wasting water,Water Supply,Medium
+Tap water has a bad smell,Water Supply,High
+Water supply is irregular in our colony,Water Supply,Low
+Pipe leakage is causing water to collect on the road,Water Supply,High
+Need repair of the damaged water pipeline,Water Supply,Medium
+Residents are facing water shortage,Water Supply,Medium
+No municipal water available today,Water Supply,High
+There is a large pothole on the main road,Roads,Medium
+Several potholes are present near the school,Roads,Medium
+The road is badly damaged,Roads,Medium
+Broken road needs immediate repair,Roads,Medium
+Main road is completely blocked,Roads,High
+Road blockage is preventing vehicles from passing,Roads,High
+Dangerous pothole near the hospital,Roads,High
+Road construction has stopped,Roads,Low
+Road needs resurfacing,Roads,Low
+Damaged road near the market,Roads,Medium
+Bridge has collapsed after heavy rain,Roads,Critical
+Road accident occurred at the junction,Roads,Critical
+Road is unsafe for vehicles,Roads,High
+Need repair of village road,Roads,Medium
+Potholes are causing problems for two wheelers,Roads,Medium
+Debris is blocking the main road,Roads,High
+Road condition is very poor,Roads,Medium
+Footpath and road are damaged,Roads,Low
+Road repair work is incomplete,Roads,Low
+Road has deep cracks near our locality,Roads,Medium
+Street light is not working,Electrical,Medium
+Streetlight near my house is broken,Electrical,Medium
+Live electric wire is hanging over the road,Electrical,Critical
+Broken electrical wire is dangerous,Electrical,High
+Electric pole has fallen on the road,Electrical,Critical
+Fallen electric pole is blocking traffic,Electrical,Critical
+Frequent power cuts in our locality,Electrical,Low
+Power outage has continued for many hours,Electrical,High
+Transformer is not working properly,Electrical,High
+Need repair of street lights,Electrical,Low
+Street lights are off at night,Electrical,Medium
+Electric pole is damaged,Electrical,High
+Power supply is irregular,Electrical,Low
+Broken streetlight near the bus stop,Electrical,Medium
+Electric wire fell after the storm,Electrical,High
+Exposed electric wire is near houses,Electrical,Critical
+Electric shock occurred because of exposed wiring,Electrical,Critical
+Need a new street light in our lane,Electrical,Low
+Power cut is affecting the whole neighborhood,Electrical,High
+Garbage has not been collected for several days,Sanitation,Medium
+Garbage is piled up near the market,Sanitation,High
+Dustbin is overflowing,Sanitation,Medium
+Waste is scattered across the street,Sanitation,Medium
+Garbage collection is irregular,Sanitation,Low
+Dirty surroundings need cleaning,Sanitation,Medium
+Large waste pile is creating a health problem,Sanitation,High
+Open garbage dumping is causing problems,Sanitation,High
+Dustbins are not available in our area,Sanitation,Low
+Garbage collection vehicle has not arrived,Sanitation,Medium
+Uncollected garbage is causing bad smell,Sanitation,Medium
+Trash is attracting insects near houses,Sanitation,High
+Need regular garbage collection,Sanitation,Low
+Waste is blocking the roadside,Sanitation,Medium
+Garbage is dumped near the school,Sanitation,High
+Public area is very dirty,Sanitation,Low
+Garbage has accumulated near residential buildings,Sanitation,Medium
+Need cleaning of the public area,Sanitation,Low
+Waste disposal is a serious problem,Sanitation,High
+Sanitation conditions are poor,Sanitation,Medium
+Drain is blocked near my house,Drainage,Medium
+Sewage is overflowing onto the road,Drainage,High
+Drain is overflowing after rain,Drainage,High
+Drainage system is blocked,Drainage,Medium
+Waterlogging is caused by blocked drainage,Drainage,High
+Sewer overflow is creating a health risk,Drainage,High
+Small drain blockage needs cleaning,Drainage,Low
+Sewage water is entering the street,Drainage,High
+Drainage maintenance is required,Drainage,Low
+Blocked drain is causing a bad smell,Drainage,Medium
+Open drain near the school is dangerous,Drainage,High
+Sewerage line needs repair,Drainage,Medium
+Water is collecting because the drain is blocked,Drainage,Medium
+Drain overflow is affecting traffic,Drainage,High
+Damaged drain near the market,Drainage,Medium
+Need regular cleaning of roadside drains,Drainage,Low
+Sewage leakage near residential houses,Drainage,High
+Drainage problem is causing mosquitoes,Drainage,High
+Minor drain blockage in our lane,Drainage,Low
+Drain needs cleaning,Drainage,Low
+Fallen tree is blocking the road,Parks & Garden,High
+Park needs cleaning,Parks & Garden,Low
+Garden is not maintained,Parks & Garden,Low
+Tree branches are dangerously close to electric wires,Parks & Garden,Critical
+Public garden requires maintenance,Parks & Garden,Low
+Large tree has fallen after the storm,Parks & Garden,High
+Broken branches are blocking the footpath,Parks & Garden,Medium
+Overgrown trees are blocking the road,Parks & Garden,Medium
+Need trimming of trees near houses,Parks & Garden,Low
+Garden is full of weeds,Parks & Garden,Low
+Fallen tree is blocking emergency access,Parks & Garden,High
+Tree has fallen near the school,Parks & Garden,High
+Branches are obstructing traffic,Parks & Garden,Medium
+Public park requires regular maintenance,Parks & Garden,Low
+Damaged tree needs inspection,Parks & Garden,Medium
+Garden irrigation is not working,Parks & Garden,Low
+Tree is leaning dangerously toward houses,Parks & Garden,High
+Need cleaning of the public garden,Parks & Garden,Low
+Park area is overgrown,Parks & Garden,Low
+Fallen branches are blocking the walking path,Parks & Garden,Medium
+Need assistance with a municipal service,General,Low
+Please inspect an issue in our neighborhood,General,Low
+Need help regarding a local government service,General,Low
+General municipal complaint,General,Low
+Please review this civic issue,General,Low
+Request for municipal assistance,General,Low
+Need information about a civic service,General,Low
+Local public service requires attention,General,Medium
+Please investigate a problem in our area,General,Medium
+Urgent civic issue requires inspection,General,High
+Public safety concern needs immediate attention,General,High
+Municipal service is unavailable,General,Medium
+Need support from the local authority,General,Low
+Citizen service request for our locality,General,Low
+Please send an officer to inspect the issue,General,Medium
+Community facility needs attention,General,Medium
+Important public issue reported by residents,General,High
+Immediate municipal assistance is required,General,High
+Local authority intervention is needed,General,Medium
+Please resolve this civic problem,General,Low

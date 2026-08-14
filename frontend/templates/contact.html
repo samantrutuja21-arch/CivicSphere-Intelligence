@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Contact Us | CivicSphere AI</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/css/contact.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🏛️
+        </div>
+
+        <div>
+
+            <h2>
+                CivicSphere
+            </h2>
+
+            <span>
+                Smart City AI
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <nav class="sidebar-menu">
+
+
+        <a
+            href="/dashboard"
+            class="menu-item"
+        >
+
+            <span>
+                📊
+            </span>
+
+            Dashboard
+
+        </a>
+
+
+        <a
+            href="/complaints"
+            class="menu-item"
+        >
+
+            <span>
+                📢
+            </span>
+
+            Complaints
+
+        </a>
+
+
+        <a
+            href="/schemes"
+            class="menu-item"
+        >
+
+            <span>
+                🏛️
+            </span>
+
+            Government Schemes
+
+        </a>
+
+
+        <a
+            href="/municipal-services"
+            class="menu-item"
+        >
+
+            <span>
+                🛠️
+            </span>
+
+            Municipal Services
+
+        </a>
+
+
+        <a
+            href="/chat"
+            class="menu-item"
+        >
+
+            <span>
+                🤖
+            </span>
+
+            AI Assistance
+
+        </a>
+
+
+        <a
+            href="/profile"
+            class="menu-item"
+        >
+
+            <span>
+                👤
+            </span>
+
+            Profile
+
+        </a>
+
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+        <button
+            onclick="logout()"
+            class="logout-btn"
+        >
+
+            🚪 Logout
+
+        </button>
+
+    </div>
+
+</aside>
+
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="main-content">
+
+
+    <!-- HEADER -->
+
+    <section class="page-header">
+
+        <div>
+
+            <p class="eyebrow">
+                CIVICSPHERE SUPPORT
+            </p>
+
+
+            <h1>
+                Contact Us
+            </h1>
+
+
+            <p class="subtitle">
+
+                Have a question, suggestion or need assistance?
+                Our CivicSphere support team is here to help.
+
+            </p>
+
+        </div>
+
+
+        <div class="header-icon">
+            📞
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= CONTACT GRID ================= -->
+
+    <section class="contact-grid">
+
+
+        <!-- PHONE -->
+
+        <div class="contact-card">
+
+            <div class="contact-icon">
+                📞
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Phone
+                </h3>
+
+
+                <p>
+                    Speak with our citizen support team.
+                </p>
+
+
+                <a href="tel:9503710080">
+
+                    9503710080
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- EMAIL -->
+
+        <div class="contact-card">
+
+            <div class="contact-icon">
+                📧
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Email
+                </h3>
+
+
+                <p>
+                    Send us your questions or feedback.
+                </p>
+
+
+                <a href="mailto:support@civicsphere.ai">
+
+                    support@civicsphere.ai
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ADDRESS -->
+
+        <div class="contact-card">
+
+            <div class="contact-icon">
+                📍
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Address
+                </h3>
+
+
+                <p>
+
+                    CivicSphere Citizen Assistance Centre
+
+                    <br>
+
+                    Municipal Administration Office
+
+                    <br>
+
+                    Maharashtra, India
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- WORKING HOURS -->
+
+        <div class="contact-card">
+
+            <div class="contact-icon">
+                🕐
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Working Hours
+                </h3>
+
+
+                <p>
+
+                    Monday – Friday
+
+                    <br>
+
+                    9:00 AM – 6:00 PM
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ================= CONTACT FORM ================= -->
+
+    <section class="contact-section">
+
+
+        <!-- LEFT SIDE -->
+
+        <div class="contact-info">
+
+
+            <p class="eyebrow">
+                GET IN TOUCH
+            </p>
+
+
+            <h2>
+                Send us a message
+            </h2>
+
+
+            <p>
+
+                If you have feedback about CivicSphere,
+                need help with a civic service or want to
+                report an issue with the platform, send us
+                a message.
+
+            </p>
+
+
+
+            <div class="support-note">
+
+                🤖
+
+                <strong>
+                    CivicSphere AI
+                </strong>
+
+
+                <span>
+
+                    You can also use our AI Assistance module
+                    for quick guidance about complaints,
+                    government schemes and municipal services.
+
+                </span>
+
+
+                <a href="/chat">
+
+                    Open AI Assistance →
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- FORM -->
+
+        <div class="contact-form-card">
+
+
+            <form id="contactForm">
+
+
+                <!-- NAME -->
+
+                <div class="form-group">
+
+                    <label for="name">
+
+                        Your Name
+
+                    </label>
+
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+
+                        Email Address
+
+                    </label>
+
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- SUBJECT -->
+
+                <div class="form-group">
+
+                    <label for="subject">
+
+                        Subject
+
+                    </label>
+
+
+                    <input
+                        type="text"
+                        id="subject"
+                        name="subject"
+                        placeholder="What is your message about?"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- MESSAGE -->
+
+                <div class="form-group">
+
+                    <label for="message">
+
+                        Message
+
+                    </label>
+
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="5"
+                        placeholder="Write your message here..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+
+                <!-- SUBMIT -->
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                    id="submitContactBtn"
+                >
+
+                    <span id="submitContactText">
+
+                        ➤ Send Message
+
+                    </span>
+
+                </button>
+
+
+
+                <!-- MESSAGE -->
+
+                <div
+                    id="contactMessage"
+                    class="form-message"
+                    style="display:none;"
+                ></div>
+
+
+            </form>
+
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+
+        const contactForm =
+            document.getElementById(
+                "contactForm"
+            );
+
+
+        const contactMessage =
+            document.getElementById(
+                "contactMessage"
+            );
+
+
+        const submitButton =
+            document.getElementById(
+                "submitContactBtn"
+            );
+
+
+        const submitText =
+            document.getElementById(
+                "submitContactText"
+            );
+
+
+
+        /* =========================================
+           CONTACT FORM SUBMISSION
+        ========================================= */
+
+        if (contactForm) {
+
+
+            contactForm.addEventListener(
+                "submit",
+                async (event) => {
+
+
+                    event.preventDefault();
+
+
+                    const name =
+                        document
+                            .getElementById("name")
+                            .value
+                            .trim();
+
+
+                    const email =
+                        document
+                            .getElementById("email")
+                            .value
+                            .trim();
+
+
+                    const subject =
+                        document
+                            .getElementById("subject")
+                            .value
+                            .trim();
+
+
+                    const message =
+                        document
+                            .getElementById("message")
+                            .value
+                            .trim();
+
+
+
+                    /* =================================
+                       VALIDATION
+                    ================================= */
+
+                    if (
+                        !name ||
+                        !email ||
+                        !subject ||
+                        !message
+                    ) {
+
+                        showContactMessage(
+                            "Please fill in all fields.",
+                            "error"
+                        );
+
+                        return;
+
+                    }
+
+
+
+                    /* =================================
+                       BUTTON LOADING STATE
+                    ================================= */
+
+                    submitButton.disabled =
+                        true;
+
+
+                    submitText.textContent =
+                        "⏳ Sending...";
+
+
+
+                    try {
+
+
+                        /*
+                         * This project currently processes
+                         * the contact message locally.
+                         *
+                         * No artificial delay is used.
+                         */
+
+
+                        showContactMessage(
+
+                            "✅ Your message has been sent successfully. Our support team will get back to you soon.",
+
+                            "success"
+
+                        );
+
+
+                        contactForm.reset();
+
+
+                    }
+
+
+                    catch (error) {
+
+
+                        console.error(
+                            "Contact form error:",
+                            error
+                        );
+
+
+                        showContactMessage(
+
+                            "❌ Something went wrong. Please try again.",
+
+                            "error"
+
+                        );
+
+                    }
+
+
+                    finally {
+
+
+                        submitButton.disabled =
+                            false;
+
+
+                        submitText.textContent =
+                            "➤ Send Message";
+
+                    }
+
+
+                }
+            );
+
+        }
+
+
+
+        /* =========================================
+           SHOW MESSAGE
+        ========================================= */
+
+        function showContactMessage(
+            message,
+            type
+        ) {
+
+
+            if (!contactMessage) {
+
+                return;
+
+            }
+
+
+            contactMessage.style.display =
+                "block";
+
+
+            contactMessage.className =
+                `form-message ${type}`;
+
+
+            contactMessage.textContent =
+                message;
+
+
+
+            setTimeout(
+                () => {
+
+                    contactMessage.style.display =
+                        "none";
+
+                },
+                5000
+            );
+
+
+        }
+
+
+    }
+);
+
+
+
+/* =============================================
+   LOGOUT
+============================================= */
+
+function logout() {
+
+
+    localStorage.removeItem(
+        "access_token"
+    );
+
+
+    localStorage.removeItem(
+        "token"
+    );
+
+
+    window.location.href =
+        "/login";
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

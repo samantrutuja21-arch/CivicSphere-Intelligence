@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Complaints | CivicSphere AI</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/complaint.css">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="brand">
+
+        <span class="brand-icon">🏢</span>
+
+        <span>
+            CivicSphere <strong>AI</strong>
+        </span>
+
+    </div>
+
+
+    <nav class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/schemes">
+            Government Schemes
+        </a>
+
+        <a href="/contact">
+            Contact
+        </a>
+
+        <a href="/dashboard" class="dashboard-btn">
+            ▦ Dashboard
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="complaint-page">
+
+
+    <!-- ================= PAGE HEADER ================= -->
+
+    <section class="page-header">
+
+        <div>
+
+            <h1>
+                My Complaints
+            </h1>
+
+            <p>
+                Register, manage and track your civic complaints.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= SUMMARY ================= -->
+
+    <section class="summary-grid">
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon green">
+                📋
+            </div>
+
+            <div>
+
+                <span>
+                    Total Complaints
+                </span>
+
+                <strong id="totalComplaints">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon blue">
+                ◷
+            </div>
+
+            <div>
+
+                <span>
+                    Pending
+                </span>
+
+                <strong id="pendingComplaints">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon orange">
+                ✓
+            </div>
+
+            <div>
+
+                <span>
+                    Resolved
+                </span>
+
+                <strong id="resolvedComplaints">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon purple">
+                ×
+            </div>
+
+            <div>
+
+                <span>
+                    Rejected
+                </span>
+
+                <strong id="rejectedComplaints">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ================= CONTENT ================= -->
+
+    <section class="complaints-layout">
+
+
+
+        <!-- ================= REGISTER COMPLAINT ================= -->
+
+        <div class="register-card">
+
+
+            <div class="card-heading">
+
+                <div class="heading-icon">
+                    📄
+                </div>
+
+                <div>
+
+                    <h2>
+                        Register New Complaint
+                    </h2>
+
+                    <p>
+                        Describe your civic issue and let CivicSphere AI analyze it.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <form id="complaintForm">
+
+
+                <!-- TITLE -->
+
+                <div class="form-group">
+
+                    <label for="title">
+                        Complaint Title
+                    </label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        placeholder="Example: Water leakage near my house"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Complaint Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Describe the issue in detail..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+
+                <!-- LOCATION -->
+
+                <div class="form-group">
+
+                    <label for="location">
+                        📍 Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        placeholder="Enter the location of the issue"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- LANDMARK -->
+
+                <div class="form-group">
+
+                    <label for="landmark">
+
+                        Landmark
+
+                        <span class="optional">
+                            (Optional)
+                        </span>
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="landmark"
+                        name="landmark"
+                        placeholder="Nearby landmark"
+                    >
+
+                </div>
+
+                <!-- IMAGE UPLOAD -->
+
+<div class="form-group">
+
+    <label for="complaintImage">
+        📷 Complaint Image
+        <span class="optional">
+            (Optional)
+        </span>
+    </label>
+
+    <input
+        type="file"
+        id="complaintImage"
+        name="complaintImage"
+        accept="image/png,image/jpeg,image/jpg,image/webp"
+    >
+
+    <small class="file-help">
+        Upload a photo showing the civic issue.
+        JPG, PNG or WEBP only.
+    </small>
+
+</div>
+
+
+
+                <!-- AI BOX -->
+
+                <div class="ai-box">
+
+                    <div class="ai-icon">
+                        🤖
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            AI Assistance
+                        </h3>
+
+                        <p>
+                            Our AI will analyze your complaint and suggest
+                            the appropriate category, priority and department.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SUBMIT -->
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                    id="submitComplaintBtn"
+                >
+
+                    <span>
+                        ➤
+                    </span>
+
+                    <span id="submitText">
+                        Submit Complaint
+                    </span>
+
+                </button>
+
+
+            </form>
+
+
+            <!-- MESSAGE -->
+
+            <div
+                id="formMessage"
+                class="form-message"
+                style="display:none;"
+            ></div>
+
+
+        </div>
+
+
+
+
+        <!-- ================= MY COMPLAINTS ================= -->
+
+        <div class="my-complaints-card">
+
+
+            <div class="complaints-header">
+
+
+                <div class="card-heading">
+
+                    <div class="heading-icon">
+                        📄
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            My Complaints
+                        </h2>
+
+                        <p>
+                            View your submitted complaints and their current status.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- FILTER -->
+
+                <select
+                    id="statusFilter"
+                    class="status-filter"
+                >
+
+                    <option value="all">
+                        All Status
+                    </option>
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="In Progress">
+                        In Progress
+                    </option>
+
+                    <option value="Resolved">
+                        Resolved
+                    </option>
+
+                    <option value="Rejected">
+                        Rejected
+                    </option>
+
+                </select>
+
+
+            </div>
+
+
+
+            <!-- COMPLAINT LIST -->
+
+            <div
+                id="complaintsList"
+                class="complaints-list"
+            >
+
+                <div class="loading-state">
+                    Loading complaints...
+                </div>
+
+            </div>
+
+
+
+            <!-- EMPTY -->
+
+            <div
+                id="emptyState"
+                class="empty-state"
+                style="display:none;"
+            >
+
+                <div class="empty-icon">
+                    📭
+                </div>
+
+                <h3>
+                    No complaints found
+                </h3>
+
+                <p>
+                    Your submitted complaints will appear here.
+                </p>
+
+            </div>
+
+
+
+            <!-- PAGINATION -->
+
+            <div
+                id="pagination"
+                class="pagination"
+            ></div>
+
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const params =
+        new URLSearchParams(window.location.search);
+
+    const service =
+        params.get("service");
+
+    if (!service) {
+        return;
+    }
+
+    const titleInput =
+        document.getElementById("title");
+
+    if (!titleInput) {
+        console.log(
+            "Complaint title input not found."
+        );
+        return;
+    }
+
+    titleInput.value =
+        service + " Issue";
+
+    console.log(
+        "Municipal service selected:",
+        service
+    );
+
+});
+</script>
+<script src="/static/js/complaint.js"></script>
+
+</body>
+
+</html>

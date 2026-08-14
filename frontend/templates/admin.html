@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | CivicSphere AI</title>
+
+    <link rel="stylesheet"
+          href="/static/css/admin.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+</head>
+
+
+<body>
+
+<div class="admin-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🏛️
+            </div>
+
+            <div class="brand-text">
+
+                <h2>
+                    CivicSphere <span>AI</span>
+                </h2>
+
+                <small>
+                    ADMIN PANEL
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu-title">
+            MAIN MENU
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <a href="/admin"
+               class="menu-item active">
+
+                <span>🏠</span>
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="/admin/complaints"
+               class="menu-item">
+
+                <span>📋</span>
+                <span>Complaints</span>
+
+            </a>
+
+
+            <a href="/admin/users"
+               class="menu-item">
+
+                <span>👥</span>
+                <span>Users</span>
+
+            </a>
+
+
+            <a href="/admin/departments"
+               class="menu-item">
+
+                <span>🏢</span>
+                <span>Departments</span>
+
+            </a>
+
+
+            <a href="/admin/schemes" class="menu-item">
+    <span>🏛️</span>
+    Government Schemes
+</a>
+
+
+            <a href="/admin/services"
+               class="menu-item">
+
+                <span>🛠️</span>
+                <span>Services</span>
+
+            </a>
+
+
+            <a href="/admin/documents"
+               class="menu-item">
+
+                <span>📄</span>
+                <span>Documents</span>
+
+            </a>
+
+
+            <a href="/admin/reports"
+               class="menu-item">
+
+                <span>📊</span>
+                <span>Reports</span>
+
+            </a>
+
+
+            <a href="/admin/settings"
+               class="menu-item">
+
+                <span>⚙️</span>
+                <span>Settings</span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <button class="logout-btn"
+                    onclick="logout()">
+
+                <span>🚪</span>
+                Logout
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================================
+             TOP HEADER
+        ================================================== -->
+
+        <header class="top-header">
+
+            <div class="header-left">
+
+                <div class="eyebrow">
+                    CIVICSPHERE AI • ADMINISTRATION
+                </div>
+
+                <h1>
+                    Admin Dashboard
+                </h1>
+
+                <p class="subtitle">
+                    Monitor complaints, citizens and civic services from one place.
+                </p>
+
+            </div>
+
+
+            <div class="header-right">
+
+                <div class="notification-box">
+
+                    <span class="notification-icon">
+                        🔔
+                    </span>
+
+                    <span class="notification-count">
+                        5
+                    </span>
+
+                </div>
+
+
+                <div class="admin-profile">
+
+                    <div class="profile-icon">
+                        👨🏻‍💼
+                    </div>
+
+                    <div class="profile-info">
+
+                        <strong>
+                            Admin
+                        </strong>
+
+                        <span>
+                            Super Administrator
+                        </span>
+
+                    </div>
+
+                    <span class="profile-arrow">
+                        ▾
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             WELCOME BANNER
+        ================================================== -->
+
+        <section class="welcome-banner">
+
+            <div>
+
+                <h2>
+                    Welcome back, Admin! 👋
+                </h2>
+
+                <p>
+                    Here's what's happening in CivicSphere today.
+                </p>
+
+            </div>
+
+
+            <div class="date-box">
+
+                <span>
+                    📅
+                </span>
+
+                <strong id="currentDate">
+                    Loading...
+                </strong>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             STATISTICS
+        ================================================== -->
+
+        <section class="stats-grid">
+
+
+            <!-- TOTAL USERS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon users">
+                    👥
+                </div>
+
+                <div class="stat-content">
+
+                    <p>
+                        Total Users
+                    </p>
+
+                    <h2 id="totalUsers">
+                        0
+                    </h2>
+
+                    <span class="stat-info green-text">
+                        ↑ Registered citizens
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- TOTAL COMPLAINTS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon complaints">
+                    📋
+                </div>
+
+                <div class="stat-content">
+
+                    <p>
+                        Total Complaints
+                    </p>
+
+                    <h2 id="totalComplaints">
+                        0
+                    </h2>
+
+                    <span class="stat-info green-text">
+                        ↑ All complaints
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PENDING -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon pending">
+                    ⏰
+                </div>
+
+                <div class="stat-content">
+
+                    <p>
+                        Pending Complaints
+                    </p>
+
+                    <h2 id="pendingComplaints">
+                        0
+                    </h2>
+
+                    <span class="stat-info orange-text">
+                        Awaiting action
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- IN PROGRESS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon progress">
+                    🔄
+                </div>
+
+                <div class="stat-content">
+
+                    <p>
+                        In Progress
+                    </p>
+
+                    <h2 id="inProgressComplaints">
+                        0
+                    </h2>
+
+                    <span class="stat-info blue-text">
+                        Currently handled
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- RESOLVED -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon resolved">
+                    ✓
+                </div>
+
+                <div class="stat-content">
+
+                    <p>
+                        Resolved Complaints
+                    </p>
+
+                    <h2 id="resolvedComplaints">
+                        0
+                    </h2>
+
+                    <span class="stat-info green-text">
+                        Successfully completed
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- TODAY -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon today">
+                    📅
+                </div>
+
+                <div class="stat-content">
+
+                    <p>
+                        Today's Complaints
+                    </p>
+
+                    <h2 id="todayComplaints">
+                        0
+                    </h2>
+
+                    <span class="stat-info purple-text">
+                        Submitted today
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             MAIN DASHBOARD GRID
+        ================================================== -->
+
+        <section class="dashboard-grid">
+
+
+            <!-- =================================================
+                 COMPLAINT MANAGEMENT
+            ================================================== -->
+
+            <div class="complaints-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>
+                            Complaints Management
+                        </h2>
+
+                        <p>
+                            Review and manage citizen complaints
+                        </p>
+
+                    </div>
+
+
+                    <button class="export-btn"
+                            onclick="exportComplaints()">
+
+                        ↓
+                        Export
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- FILTERS -->
+
+                <div class="filters">
+
+                    <div class="search-box">
+
+                        <span>
+                            🔎
+                        </span>
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search by ticket, title or location..."
+                        >
+
+                    </div>
+
+
+                    <select id="statusFilter">
+
+                        <option value="all">
+                            All Status
+                        </option>
+
+                        <option value="Pending">
+                            Pending
+                        </option>
+
+                        <option value="In Progress">
+                            In Progress
+                        </option>
+
+                        <option value="Resolved">
+                            Resolved
+                        </option>
+
+                        <option value="Rejected">
+                            Rejected
+                        </option>
+
+                    </select>
+
+
+                    <select id="categoryFilter">
+
+                        <option value="all">
+                            All Categories
+                        </option>
+
+                        <option value="Water Supply">
+                            Water Supply
+                        </option>
+
+                        <option value="Electrical">
+                            Electrical
+                        </option>
+
+                        <option value="Roads">
+                            Roads
+                        </option>
+
+                        <option value="Sanitation">
+                            Sanitation
+                        </option>
+
+                        <option value="Parks & Garden">
+                            Parks & Garden
+                        </option>
+
+                        <option value="General">
+                            General
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <div class="table-summary">
+
+                    <span>
+                        Complaint Records
+                    </span>
+
+                    <span id="complaintCount">
+                        0 records
+                    </span>
+
+                </div>
+
+
+
+                <!-- TABLE -->
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Ticket ID
+                                </th>
+
+                                <th>
+                                    Title
+                                </th>
+
+                                <th>
+                                    Category (AI)
+                                </th>
+
+                                <th>
+                                    Priority (AI)
+                                </th>
+
+                                <th>
+                                    Department
+                                </th>
+
+                                <th>
+                                    Location
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Action
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="complaintsTable">
+
+                            <tr>
+
+                                <td colspan="8"
+                                    class="loading-row">
+
+                                    Loading complaints...
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RIGHT SIDE
+            ================================================== -->
+
+            <div class="right-column">
+
+
+                <!-- =================================================
+                     STATUS CHART
+                ================================================== -->
+
+                <div class="chart-panel status-panel">
+
+                    <div class="chart-header">
+
+                        <div>
+
+                            <h2>
+                                Complaints by Status
+                            </h2>
+
+                            <p>
+                                Current complaint distribution
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="status-chart-area">
+
+                        <div class="donut-wrapper">
+
+                            <canvas id="statusChart"></canvas>
+
+                        </div>
+
+
+                        <div class="status-legend">
+
+                            <div class="legend-row">
+
+                                <span class="legend-dot pending-dot"></span>
+
+                                <span>
+                                    Pending
+                                </span>
+
+                                <strong id="legendPending">
+                                    0
+                                </strong>
+
+                            </div>
+
+
+                            <div class="legend-row">
+
+                                <span class="legend-dot progress-dot"></span>
+
+                                <span>
+                                    In Progress
+                                </span>
+
+                                <strong id="legendProgress">
+                                    0
+                                </strong>
+
+                            </div>
+
+
+                            <div class="legend-row">
+
+                                <span class="legend-dot resolved-dot"></span>
+
+                                <span>
+                                    Resolved
+                                </span>
+
+                                <strong id="legendResolved">
+                                    0
+                                </strong>
+
+                            </div>
+
+
+                            <div class="legend-row">
+
+                                <span class="legend-dot rejected-dot"></span>
+
+                                <span>
+                                    Rejected
+                                </span>
+
+                                <strong id="legendRejected">
+                                    0
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     CATEGORY CHART
+                ================================================== -->
+
+                <div class="chart-panel category-panel">
+
+                    <div class="chart-header">
+
+                        <div>
+
+                            <h2>
+                                Complaints by Category (AI)
+                            </h2>
+
+                            <p>
+                                AI-classified complaint categories
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="category-chart-area">
+
+                        <canvas id="categoryChart"></canvas>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             COMPLAINT TREND
+        ================================================== -->
+
+        <section class="chart-panel trend-panel">
+
+            <div class="chart-header">
+
+                <div>
+
+                    <h2>
+                        Complaints Trend
+                    </h2>
+
+                    <p>
+                        Complaint activity over the last 7 days
+                    </p>
+
+                </div>
+
+
+                <select class="trend-select">
+
+                    <option>
+                        Last 7 Days
+                    </option>
+
+                    <option>
+                        Last 30 Days
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="trend-chart-area">
+
+                <canvas id="complaintsTrendChart"></canvas>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             LOWER DASHBOARD
+        ================================================== -->
+
+        <section class="lower-grid">
+
+
+            <!-- TODAY'S COMPLAINTS -->
+
+            <div class="today-panel">
+
+                <div class="today-icon">
+                    📅
+                </div>
+
+                <div>
+
+                    <p>
+                        Today's Complaints
+                    </p>
+
+                    <h2 id="todayComplaintsBottom">
+                        <span id="todayBottomNumber">0</span>
+                    </h2>
+
+                    <span>
+                        Submitted today
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- RECENT ACTIVITY -->
+
+            <div class="activity-panel">
+
+                <div class="panel-header compact">
+
+                    <div>
+
+                        <h2>
+                            Recent Activity
+                        </h2>
+
+                        <p>
+                            Latest complaint updates
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div id="activityList">
+
+                    <div class="activity-empty">
+                        Loading recent activity...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             MODAL
+        ================================================== -->
+
+        <div id="complaintModal"
+             class="modal">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <div>
+
+                        <span class="eyebrow modal-eyebrow">
+                            COMPLAINT DETAILS
+                        </span>
+
+                        <h2>
+                            Complaint Information
+                        </h2>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        onclick="closeModal()">
+
+                        ×
+
+                    </button>
+
+                </div>
+
+
+                <div id="modalBody">
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             FOOTER
+        ================================================== -->
+
+        <footer>
+
+            © 2026 CivicSphere AI
+            · Smart City Citizen Assistance Platform
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+<!-- =====================================================
+     ADMIN JAVASCRIPT
+====================================================== -->
+
+<script src="/static/js/admin.js"></script>
+
+
+<!-- Small compatibility script -->
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const bottomNumber =
+        document.getElementById("todayBottomNumber");
+
+    const topNumber =
+        document.getElementById("todayComplaints");
+
+    if (bottomNumber && topNumber) {
+
+        const observer =
+            new MutationObserver(function () {
+
+                bottomNumber.textContent =
+                    topNumber.textContent;
+
+            });
+
+        observer.observe(
+            topNumber,
+            {
+                childList: true,
+                characterData: true,
+                subtree: true
+            }
+        );
+
+        bottomNumber.textContent =
+            topNumber.textContent;
+
+    }
+
+});
+
+</script>
+
+
+</body>
+
+</html>

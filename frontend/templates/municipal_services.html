@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Municipal Services | CivicSphere AI</title>
+
+    <link rel="stylesheet"
+          href="/static/css/municipal_services.css">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🏛️
+        </div>
+
+        <div>
+            <h2>CivicSphere</h2>
+            <span>Smart City AI</span>
+        </div>
+
+    </div>
+
+
+    <nav class="sidebar-menu">
+
+        <a href="/dashboard" class="menu-item">
+            <span>📊</span>
+            Dashboard
+        </a>
+
+        <a href="/complaints" class="menu-item">
+            <span>📢</span>
+            Complaints
+        </a>
+
+        <a href="/schemes" class="menu-item">
+            <span>🏛️</span>
+            Government Schemes
+        </a>
+
+        <a href="/municipal-services"
+           class="menu-item active">
+
+            <span>🛠️</span>
+            Municipal Services
+
+        </a>
+
+        <a href="/chat" class="menu-item">
+            <span>🤖</span>
+            AI Assistance
+        </a>
+
+        <a href="/profile" class="menu-item">
+            <span>👤</span>
+            Profile
+        </a>
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+        <button
+            onclick="logout()"
+            class="logout-btn">
+
+            🚪 Logout
+
+        </button>
+
+    </div>
+
+</aside>
+
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="main-content">
+
+
+    <!-- HEADER -->
+
+    <header class="page-header">
+
+        <div>
+
+            <p class="eyebrow">
+                CIVIC SERVICES
+            </p>
+
+            <h1>
+                Municipal Services
+            </h1>
+
+            <p class="subtitle">
+                Access essential municipal services and
+                report civic issues to the concerned department.
+            </p>
+
+        </div>
+
+
+        <div class="header-icon">
+            🏙️
+        </div>
+
+    </header>
+
+
+
+    <!-- ================= SERVICE GRID ================= -->
+
+    <section class="services-section">
+
+
+        <div class="service-grid">
+
+
+            <!-- WATER -->
+
+            <div class="service-card">
+
+                <div class="service-icon water">
+                    💧
+                </div>
+
+                <h3>
+                    Water Supply
+                </h3>
+
+                <p>
+                    Report water supply interruptions,
+                    leakage, low pressure or other
+                    water-related civic problems.
+                </p>
+
+                <button
+                    class="service-btn"
+                    onclick="reportIssue('Water Supply')">
+
+                    Report Issue →
+                    
+                </button>
+
+            </div>
+
+
+
+            <!-- STREET LIGHT -->
+
+            <div class="service-card">
+
+                <div class="service-icon light">
+                    💡
+                </div>
+
+                <h3>
+                    Street Lighting
+                </h3>
+
+                <p>
+                    Report non-working street lights,
+                    damaged electrical poles or
+                    lighting problems in public areas.
+                </p>
+
+                <button
+                    class="service-btn"
+                    onclick="reportIssue('Street Lighting')">
+
+                    Report Issue →
+
+                </button>
+
+            </div>
+
+
+
+            <!-- GARBAGE -->
+
+            <div class="service-card">
+
+                <div class="service-icon garbage">
+                    🗑️
+                </div>
+
+                <h3>
+                    Garbage & Waste
+                </h3>
+
+                <p>
+                    Report uncollected garbage,
+                    overflowing bins or waste
+                    management issues.
+                </p>
+
+                <button
+                    class="service-btn"
+                    onclick="reportIssue('Garbage and Waste Management')">
+
+                    Report Issue →
+
+                </button>
+
+            </div>
+
+
+
+            <!-- ROADS -->
+
+            <div class="service-card">
+
+                <div class="service-icon roads">
+                    🛣️
+                </div>
+
+                <h3>
+                    Roads & Potholes
+                </h3>
+
+                <p>
+                    Report potholes, damaged roads,
+                    broken footpaths and other
+                    public road issues.
+                </p>
+
+                <button
+                    class="service-btn"
+                    onclick="reportIssue('Roads and Potholes')">
+
+                    Report Issue →
+
+                </button>
+
+            </div>
+
+
+
+            <!-- DRAINAGE -->
+
+            <div class="service-card">
+
+                <div class="service-icon drainage">
+                    🚰
+                </div>
+
+                <h3>
+                    Drainage & Sewage
+                </h3>
+
+                <p>
+                    Report blocked drains, sewage
+                    overflow, waterlogging and
+                    drainage-related problems.
+                </p>
+
+                <button
+                    class="service-btn"
+                    onclick="reportIssue('Drainage and Sewage')">
+
+                    Report Issue →
+
+                </button>
+
+            </div>
+
+
+
+            <!-- SANITATION -->
+
+            <div class="service-card">
+
+                <div class="service-icon sanitation">
+                    🧹
+                </div>
+
+                <h3>
+                    Sanitation
+                </h3>
+
+                <p>
+                    Report public sanitation,
+                    cleanliness and hygiene-related
+                    civic problems.
+                </p>
+
+                <button
+                    class="service-btn"
+                    onclick="reportIssue('Sanitation')">
+
+                    Report Issue →
+
+                </button>
+
+            </div>
+
+
+
+            <!-- PARKS -->
+
+            <div class="service-card">
+
+                <div class="service-icon parks">
+                    🌳
+                </div>
+
+                <h3>
+                    Parks & Public Spaces
+                </h3>
+
+                <p>
+                    Report damaged public facilities,
+                    park maintenance issues or
+                    problems in public spaces.
+                </p>
+
+                <button
+                    class="service-btn"
+                    onclick="reportIssue('Parks and Public Spaces')">
+
+                    Report Issue →
+
+                </button>
+
+            </div>
+
+
+
+            <!-- OTHER -->
+
+            <div class="service-card">
+
+                <div class="service-icon other">
+                    🏙️
+                </div>
+
+                <h3>
+                    Other Civic Issues
+                </h3>
+
+                <p>
+                    Report other municipal or civic
+                    problems that are not covered
+                    by the listed services.
+                </p>
+
+                <button
+                    class="service-btn"
+                    onclick="reportIssue('Other Civic Issue')">
+
+                    Report Issue →
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= INFORMATION BOX ================= -->
+
+    <section class="info-box">
+
+        <div class="info-icon">
+            💡
+        </div>
+
+        <div>
+
+            <h3>
+                Need help deciding where to report?
+            </h3>
+
+            <p>
+                You can also ask <strong>CivicSphere AI</strong>
+                for assistance with identifying the appropriate
+                municipal service for your civic issue.
+            </p>
+
+            <a href="/chat"
+               class="ai-link">
+
+                🤖 Ask CivicSphere AI →
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+
+<script>
+
+    function reportIssue(service) {
+
+        const encodedService =
+            encodeURIComponent(service);
+
+        window.location.href =
+            "/complaints?service=" + encodedService;
+
+    }
+
+
+    function logout() {
+
+        localStorage.removeItem("access_token");
+        localStorage.removeItem("token");
+
+        window.location.href = "/login";
+
+    }
+
+</script>
+
+
+</body>
+
+</html>
